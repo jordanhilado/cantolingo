@@ -1,0 +1,12 @@
+# Your own progress
+data/
+
+# Recorded audio clips. They are made with a system voice whose licence does not allow
+# sharing them, so each person records their own (see README).
+public/audio/
+
+# Local tooling
+.claude/
+.impeccable/
+node_modules/
+.DS_Store

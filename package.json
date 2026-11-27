@@ -1,0 +1,22 @@
+{
+  "name": "cantolingo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A self-hosted Cantonese course for daily practice on your phone.",
+  "license": "MIT",
+  "author": "Jordan Ali Hilado",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jordanhilado/cantolingo.git"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "lan": "node server.js --lan",
+    "check": "node scripts/check-course.mjs",
+    "audio": "node scripts/gen-audio.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
