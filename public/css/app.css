@@ -387,6 +387,13 @@ svg {
   position: relative;
   transform: translateX(var(--x));
 }
+/* Room for the "Start" flag, so it never sits on the tile above. */
+.tile-row:has(.start-flag) {
+  margin-top: 36px;
+}
+.tile-row:first-child:has(.start-flag) {
+  margin-top: 0;
+}
 
 .tile {
   position: relative;

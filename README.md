@@ -12,6 +12,26 @@ Node server on your own computer, with no dependencies, no accounts and no track
   listening-only practice and a six-tone trainer
 - Progress stays on your device and on your own server (`data/progress.json`)
 
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/learn.jpg" width="150" alt="The lesson path for Unit 2, Food and drink: three finished lesson tiles, the next lesson marked Start, and a locked review tile"></td>
+    <td><img src="docs/screenshots/new-word.jpg" width="150" alt="A new-word card showing 肚餓 with its Jyutping, a play button and three meanings to choose from"></td>
+    <td><img src="docs/screenshots/match.jpg" width="150" alt="A match-the-pairs exercise with Cantonese words on the left and English meanings on the right"></td>
+    <td><img src="docs/screenshots/build.jpg" width="150" alt="A sentence built from Cantonese word tiles, marked correct, with its Jyutping and translation"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/listen.jpg" width="150" alt="A listening exercise: a large play button, a Slow button and character tiles without Jyutping"></td>
+    <td><img src="docs/screenshots/complete.jpg" width="150" alt="The lesson complete screen with a cheering bun mascot, XP earned, accuracy and time"></td>
+    <td><img src="docs/screenshots/practice.jpg" width="150" alt="The Practice tab: daily review, fix your mistakes, listening, and the six tones"></td>
+    <td><img src="docs/screenshots/progress.jpg" width="150" alt="The Progress tab: streak, total XP, words learned, lessons finished and a four-week calendar"></td>
+  </tr>
+</table>
+
+Top row: the lesson path, a new word, matching pairs, building a sentence.
+Bottom row: tap what you hear, lesson complete, the Practice tab, the Progress tab.
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 18 or newer. There is nothing to install or build.
