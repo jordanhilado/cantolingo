@@ -1,7 +1,17 @@
-// Checks the course for words used before they are taught and prints its size.
+// Checks the course for words used before they are taught, misspelt Jyutping and
+// broken explainer examples, and prints its size.
 import { units, dict, allSentences } from '../public/js/course.js';
+import { parseSyllable } from '../public/js/jyutping.js';
 
 let problems = 0;
+for (const w of dict.values()) {
+  for (const syl of w.jp.split(' ')) {
+    if (!parseSyllable(syl)) {
+      console.log(`${w.zh}: "${syl}" is not a Jyutping syllable`);
+      problems++;
+    }
+  }
+}
 const taught = new Set();
 for (const unit of units) {
   for (const lesson of unit.lessons) {
@@ -19,7 +29,15 @@ for (const unit of units) {
         }
       }
     }
-    if (lesson.words.length < 4) {
+    for (const note of lesson.notes) {
+      for (const ex of note.examples) {
+        if (ex !== 'tones' && !dict.has(ex)) {
+          console.log(`${lesson.id} note "${note.title}": example ${ex} is not defined anywhere`);
+          problems++;
+        }
+      }
+    }
+    if (lesson.words.length < 4 && !lesson.drill) {
       console.log(`${lesson.id} "${lesson.title}" has fewer than 4 words`);
       problems++;
     }

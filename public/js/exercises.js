@@ -5,6 +5,9 @@ import { shuffle, sample, pick } from './ui.js';
 
 const realWords = [...dict.values()].filter((w) => !w.helper);
 
+/** A word you have got right on a few different days. Helpers (names, particles) count as known. */
+const known = (zh) => dict.get(zh)?.helper || (S.words[zh]?.s || 0) >= 3;
+
 // ---------- English word tiles ----------
 
 const enTokens = (en) => en.replace(/[?!.,]/g, '').split(/\s+/);
@@ -47,6 +50,8 @@ function distractors(target, n, lesson) {
   const out = [];
   for (const w of nearbyWords(lesson || target.lesson)) {
     if (w.zh === target.zh || w.en === target.en || out.some((o) => o.en === w.en)) continue;
+    // Two options that sound the same would make a listening question unfair.
+    if (w.jp === target.jp || out.some((o) => o.jp === w.jp)) continue;
     out.push(w);
     if (out.length === n) break;
   }
@@ -58,14 +63,23 @@ function distractors(target, n, lesson) {
 const wordOption = (w) => ({ id: w.zh, zh: w.zh, jp: w.jp });
 const meaningOption = (w) => ({ id: w.zh, text: w.en });
 
+/** Meet a new word: its meaning, its sound and what its characters mean. Nothing to answer. */
+function xTeach(w) {
+  return { type: 'teach', word: w.zh, speak: w.zh, show: w };
+}
+
+/** An explainer screen from the course. */
+function xNote(note) {
+  return { type: 'note', note };
+}
+
 /** See the word, choose what it means. */
-function xMeaning(w, lesson, isNew = false) {
+function xMeaning(w, lesson) {
   return {
     type: 'choice',
     key: `w:${w.zh}`,
     word: w.zh,
-    isNew,
-    prompt: isNew ? 'New word' : 'What does this mean?',
+    prompt: 'What does this mean?',
     show: { zh: w.zh, jp: w.jp },
     speak: w.zh,
     layout: 'list',
@@ -106,8 +120,12 @@ function xListen(w, lesson) {
   };
 }
 
-/** Hear the word, choose its characters. Jyutping stays hidden so the ear does the work. */
+/**
+ * Hear the word, choose its characters. Jyutping is only hidden once you know every word
+ * on offer well; before that, matching the sound to its spelling is the exercise.
+ */
 function xListenPick(w, lesson) {
+  const options = shuffle([w, ...distractors(w, 3, lesson)]);
   return {
     type: 'choice',
     key: `w:${w.zh}`,
@@ -116,8 +134,24 @@ function xListenPick(w, lesson) {
     listen: true,
     speak: w.zh,
     layout: 'grid',
-    hideJp: true,
-    options: shuffle([w, ...distractors(w, 3, lesson)]).map(wordOption),
+    hideJp: options.every((o) => known(o.zh)),
+    options: options.map(wordOption),
+    answer: w.zh,
+    reveal: { zh: w.zh, jp: w.jp, en: w.en },
+  };
+}
+
+/** Hear the word, choose its Jyutping spelling. Trains reading Jyutping without the characters. */
+function xListenSpell(w, lesson) {
+  return {
+    type: 'choice',
+    key: `w:${w.zh}`,
+    word: w.zh,
+    prompt: 'Which spelling matches what you hear?',
+    listen: true,
+    speak: w.zh,
+    layout: 'list',
+    options: shuffle([w, ...distractors(w, 3, lesson)]).map((o) => ({ id: o.zh, spell: o.jp })),
     answer: w.zh,
     reveal: { zh: w.zh, jp: w.jp, en: w.en },
   };
@@ -191,6 +225,7 @@ function xListenBuild(s) {
     prompt: 'Tap what you hear',
     speak: spokenText(s),
     bank: zhBank(s, 2),
+    hideJp: s.tokens.every(known),
     reveal: sentenceReveal(s),
   };
 }
@@ -217,17 +252,18 @@ function xBlank(s) {
   };
 }
 
-/** Hear a syllable, choose its tone. */
-function xTone() {
+/** Hear a syllable, choose its tone from `choices`, offering `k` of them at a time. */
+function xTone(choices = [1, 2, 3, 4, 5, 6], k = choices.length) {
   const set = pick(TONE_SETS);
-  const n = 1 + Math.floor(Math.random() * 6);
+  const n = pick(choices);
+  const offered = [n, ...sample(choices.filter((c) => c !== n), k - 1)].sort();
   return {
     type: 'choice',
     prompt: 'Which tone is this?',
     listen: true,
     speak: set.chars[n - 1],
-    layout: 'tones',
-    options: TONES.map((t) => ({ id: String(t.n), tone: t })),
+    layout: offered.length > 3 ? 'tones' : 'tones few',
+    options: offered.map((c) => ({ id: String(c), tone: TONES[c - 1] })),
     answer: String(n),
     reveal: { zh: set.chars[n - 1], jp: `${set.base}${n}`, en: `Tone ${n}: ${TONES[n - 1].name.toLowerCase()}` },
   };
@@ -236,7 +272,16 @@ function xTone() {
 // ---------- whole sessions ----------
 
 const sentenceMakers = [xBuildEn, xBuildZh, xBlank, xListenBuild];
-const wordMakers = [xPick, xListen, xMeaning, xListenPick];
+const wordMakers = [xPick, xListen, xMeaning, xListenSpell, xListenPick];
+
+/** The tone lesson: high against low first, then three, then all six. */
+function toneDrill() {
+  return [
+    ...Array.from({ length: 4 }, () => xTone([1, 4])),
+    ...Array.from({ length: 4 }, () => xTone([1, 2, 4])),
+    ...Array.from({ length: 4 }, () => xTone([1, 2, 3, 4, 5, 6], 3)),
+  ];
+}
 
 /** Never show the same card twice in a row. */
 function spread(items) {
@@ -259,13 +304,19 @@ function padForMatch(words, lesson) {
   return sample(out, Math.min(5, out.length));
 }
 
+const notesAt = (lesson, at) => lesson.notes.filter((n) => n.at === at).map(xNote);
+
 function firstTime(lesson) {
   const items = [];
-  // Meet each word, with a quick recall of earlier ones mixed in.
+  // Meet each word, check it straight away, and look back at the one before in another form.
+  // Explainer screens come just before the word they introduce.
+  const recall = [xPick, xListenSpell, xListen];
   lesson.words.forEach((w, i) => {
-    items.push(xMeaning(w, lesson, true));
-    if (i % 2 === 1) items.push((i % 4 === 1 ? xPick : xListen)(lesson.words[i - 1], lesson));
+    items.push(...notesAt(lesson, i), xTeach(w), xMeaning(w, lesson));
+    if (i > 0) items.push(recall[i % recall.length](lesson.words[i - 1], lesson));
   });
+  items.push(...notesAt(lesson, lesson.words.length));
+  if (lesson.drill === 'tones') return [...items, ...toneDrill()];
   items.push(xMatch(padForMatch(lesson.words, lesson)));
 
   const sentences = lesson.sentences.slice(0, 5);
@@ -276,9 +327,8 @@ function firstTime(lesson) {
     items.push(xListenPick(again[0], lesson));
     if (again[1]) items.push(xPick(again[1], lesson));
   } else {
-    // Word-only lessons get a second and third pass in different forms.
-    for (const w of sample(lesson.words, 4)) items.push(xListenPick(w, lesson));
-    for (const w of sample(lesson.words, 3)) items.push(xPick(w, lesson));
+    // Word-only lessons get another pass in different forms.
+    sample(lesson.words, 4).forEach((w, i) => items.push([xListenSpell, xListenPick, xPick, xListen][i](w, lesson)));
   }
   return items;
 }
@@ -295,6 +345,9 @@ function mixed(words, sentences, lesson) {
   return out;
 }
 
+/** Practising the tone lesson again: the chart, then the drill. */
+const toneRepeat = (lesson) => [...lesson.notes.filter((n) => n.examples.includes('tones')).map(xNote), ...toneDrill()];
+
 function uniqueByMeaning(words) {
   const seen = new Set();
   return words.filter((w) => !seen.has(w.en) && seen.add(w.en));
@@ -303,24 +356,29 @@ function uniqueByMeaning(words) {
 export function lessonSession(lesson) {
   const repeat = !!S.done[lesson.id];
   if (lesson.review) {
+    const items = mixed(sample(lesson.words, 7), sample(lesson.sentences, 8), lesson);
+    // A unit with a tone lesson reviews the tones too, three choices at a time.
+    if (lesson.drill === 'tones') for (let i = 0; i < 4; i++) items.splice(1 + i * 3, 0, xTone([1, 2, 3, 4, 5, 6], 3));
     return {
       kind: 'lesson',
       lesson,
       title: `${lesson.unit.title} review`,
-      items: mixed(sample(lesson.words, 7), sample(lesson.sentences, 8), lesson),
+      items,
       xp: repeat ? 10 : 20,
       coins: repeat ? 0 : 10,
       usesHearts: true,
     };
   }
+  const drillOnly = lesson.drill && !lesson.words.length;
   return {
     kind: 'lesson',
     lesson,
     title: lesson.title,
-    items: repeat ? mixed(lesson.words, sample(lesson.sentences, 5), lesson) : firstTime(lesson),
+    items: !repeat ? firstTime(lesson) : drillOnly ? toneRepeat(lesson) : mixed(lesson.words, sample(lesson.sentences, 5), lesson),
     xp: repeat ? 5 : 10,
     coins: repeat ? 0 : 5,
-    usesHearts: true,
+    // Telling tones apart takes weeks, so the tone lesson never costs hearts.
+    usesHearts: !drillOnly,
   };
 }
 
@@ -345,7 +403,7 @@ export function practiceSession(kind) {
   }
   if (kind === 'listen') {
     const items = [
-      ...dueWords(12).slice(0, 6).map((w, i) => (i % 2 ? xListen : xListenPick)(w)),
+      ...dueWords(12).slice(0, 6).map((w, i) => [xListenPick, xListen, xListenSpell][i % 3](w)),
       ...sample(sentences, 6).map(xListenBuild),
     ];
     return { ...base, title: 'Listening practice', items: spread(shuffle(items)) };
@@ -354,7 +412,7 @@ export function practiceSession(kind) {
     const items = [];
     for (const key of S.mistakes.slice(-12)) {
       const id = key.slice(2);
-      if (key[0] === 'w' && dict.has(id)) items.push(pick([xPick, xListen, xMeaning])(dict.get(id)));
+      if (key[0] === 'w' && dict.has(id)) items.push(pick([xPick, xListen, xMeaning, xListenSpell])(dict.get(id)));
       const s = key[0] === 's' && allSentences.find((x) => x.id === id);
       if (s) items.push(pick([xBuildEn, xBuildZh])(s));
     }

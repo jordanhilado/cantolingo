@@ -5,7 +5,13 @@
 //   # Unit title | one-line description
 //   ! A tip shown in the unit guide
 //   ## Lesson title
-//   字 jyut6 ping3 = meaning          a new word for the lesson
+//   ~ Heading | text | 字 字            an explainer screen, shown in the lesson where it sits,
+//                                      before the words that follow it. The optional last part
+//                                      lists words to show as tappable examples ("tones" shows
+//                                      the six-tone chart instead).
+//   * tones                            this lesson drills the six tones
+//   字 jyut6 ping3 = meaning ; parts   a new word for the lesson, optionally with what its
+//                                      characters mean on their own
 //   > 我 係 阿明 = I am Ming | alt     a sentence: space-separated words, then English (| alternatives)
 //
 // Every word used in a sentence must be defined somewhere as a word or helper.
@@ -29,27 +35,65 @@ export const COURSE_TEXT = `
 @ 呢 ni1 = this
 @ 睇吓 tai2 haa5 = to have a look
 
+# Start here | How to read the sounds, hear the six tones and count to ten
+! Nobody can read a Chinese character the first time they see it, not even native speakers with a new one. Lean on the Jyutping and the sound-alikes, and the characters will start to look familiar on their own.
+! You never need to write characters in this course. Every answer is built by tapping.
+! Keep Show Jyutping and Sound-alike hints turned on in Progress for as long as they help.
+## Reading the sounds
+~ Characters carry the meaning | Each Chinese character is one syllable with its own meaning. Its shape gives you almost no clue to how it sounds, so for now you'll read the letters above it instead.
+~ Jyutping spells the sound | The letters above each character are Jyutping: Cantonese sounds written in English letters. The number at the end is the tone, the pitch you say it at. Lesson 3 explains the six tones. | 一
+~ Sound-alikes get you close | Each new word also comes with a rough English sound-alike, like "yut" for jat1. It is only a starting point. Always tap the speaker and copy what you hear.
+~ j sounds like y | In Jyutping the letter j is always an English y. jat1 (one) sounds like "yut" and ji6 (two) sounds like "yee". | 一 二
+一 jat1 = one ; one stroke for one
+二 ji6 = two ; two strokes for two
+~ aa is long, a is short | A double aa is the "ah" in "father", so saam1 (three) is "sahm". A single a is short, like the "u" in "cup": jat1 (one) is "yut". | 三 一
+三 saam1 = three ; three strokes for three
+四 sei3 = four
+~ ng can be a whole word | 五 ng5 has no vowel at all. Make the "ng" sound from the end of "sing" on its own, as a short hum through your nose. | 五
+五 ng5 = five
+## Letters to watch
+~ Endings p, t and k are cut short | When a syllable ends in p, t or k, close your mouth into that sound but don't let any air out. 六 luk6 sounds like "look" stopped just before the k. | 六
+六 luk6 = six
+~ c is ch, z is j | In Jyutping, c sounds like the ch in "chat" and z sounds like the j in "jam". 七 cat1 sounds like "chut". | 七
+七 cat1 = seven
+八 baat3 = eight
+~ au rhymes with "now" | 九 gau2 sounds like "gow", rhyming with "now". eoi, which you'll meet soon, has no English match: the sound-alikes write it "eui". | 九
+九 gau2 = nine
+十 sap6 = ten
+## The six tones
+* tones
+~ Pitch changes the word | In English, pitch shows feeling: "really?" goes up at the end. In Cantonese every syllable has its own fixed pitch, and a different pitch makes a different word. si1 means "poem", but si4 means "time".
+~ The six tones | Tap each tile to hear the syllable "si" said six ways. Each one is a different word. The lines show how the pitch moves. | tones
+~ How to tell them apart | 1 is high and flat, like singing a high note. 2 rises, like a surprised "huh?". 3 is flat at your normal speaking pitch. 4 drops to the bottom of your voice. 5 starts low and rises a little. 6 is low and flat, just under 3.
+~ You already know some | saam1 (three) is tone 1, gau2 (nine) is tone 2, sei3 (four) is tone 3, ng5 (five) is tone 5 and ji6 (two) is tone 6. Tap them and listen for the pitch. | 三 九 四 五 二
+~ Don't worry about getting them all | Six tones takes everyone weeks to hear reliably. This lesson starts with the easiest pair, high and low, and you can keep training in Practice.
+
 # First words | Greet people and introduce yourself
-! Cantonese has six tones. The number at the end of each syllable (nei5 hou2) is its tone. Try the tone trainer in Practice to tune your ear.
-! 多謝 thanks someone for a gift or a compliment. 唔該 thanks someone for a favour or service, and also means "please" and "excuse me".
-! There is no "am / is / are" change in Cantonese. 係 covers all three.
+! Many characters made just for Cantonese have 口 (mouth) on the left, like 唔, 咩 and 呢. It marks words that are spoken more than written.
+! Questions keep the normal word order. 你叫咩名? is "you called what name?"
 ## Hello
-你好 nei5 hou2 = hello
-早晨 zou2 san4 = good morning
-多謝 do1 ze6 = thank you
-拜拜 baai1 baai3 = bye-bye
+你好 nei5 hou2 = hello ; 你 you + 好 good
+早晨 zou2 san4 = good morning ; 早 early + 晨 morning
+~ Two ways to say thank you | 多謝 thanks someone for a gift or a compliment. 唔該, which is next lesson, thanks someone for a favour or a service, and also means "please" and "excuse me".
+多謝 do1 ze6 = thank you ; 多 many + 謝 thanks
+拜拜 baai1 baai3 = bye-bye ; borrowed from English
 ## Being polite
-唔該 m4 goi1 = please / excuse me
-對唔住 deoi3 m4 zyu6 = sorry
-唔緊要 m4 gan2 jiu3 = it's okay
+~ 唔 is a hum | 唔 m4 has no vowel. Close your lips and hum low. It means "not", and you'll hear it everywhere. | 唔該
+唔該 m4 goi1 = please / excuse me ; 唔 not + 該 should: "I shouldn't (trouble you)"
+~ Two vowels English doesn't have | In the sound-alikes, "eu" is the vowel in "fur" said with rounded lips and no r. "ü" is "ee" said with your lips rounded as if for "oo". 對唔住 has both. | 對唔住
+對唔住 deoi3 m4 zyu6 = sorry ; literally "can't face (you)"
+唔緊要 m4 gan2 jiu3 = it's okay ; 唔 not + 緊要 important
 好 hou2 = good / very
 > 好 多謝 = Good thank you
 > 對唔住 唔該 = Sorry excuse me
 ## You and me
 我 ngo5 = I / me
 你 nei5 = you
+~ One word for he and she | 佢 keoi5 means both "he" and "she" (and "him" and "her"). You tell which from context. | 佢
 佢 keoi5 = he / she
+~ No am, is or are | Cantonese verbs never change their form. 係 hai6 covers "am", "is" and "are". | 係
 係 hai6 = to be (am, is, are)
+~ Building sentences | From here on you'll build sentences from word tiles. Tap a Cantonese word in a sentence to see what it means.
 > 我 係 阿明 = I am Ming
 > 你 係 阿欣 = You are Yan
 > 佢 係 阿明 = He is Ming
@@ -60,7 +104,8 @@ export const COURSE_TEXT = `
 咩 me1 = what
 名 meng2 = name
 朋友 pang4 jau5 = friend
-唔係 m4 hai6 = is not
+唔係 m4 hai6 = is not ; 唔 not + 係 to be
+~ Asking yes or no | Say the verb, then 唔, then the verb again: 你係唔係阿明? is "you are-not-are Ming?", meaning "Are you Ming?"
 > 你 叫 咩 名 = What is your name?
 > 我 叫 阿欣 = My name is Yan | I am called Yan
 > 佢 係 我 朋友 = He is my friend | She is my friend
@@ -68,9 +113,8 @@ export const COURSE_TEXT = `
 > 你 係 唔係 阿明 = Are you Ming?
 
 # Food and drink | Order, eat and say what you want
-! To make something negative, put 唔 in front of the verb: 我唔飲咖啡, "I don't drink coffee".
-! Verb + 唔 + verb makes a yes/no question: 你食唔食點心? "Do you eat dim sum?"
-! 好 before an adjective means "very": 好好食, "very delicious".
+! Cantonese has no "a" or "the", and nouns don't change for more than one. 飯 can be "rice", "a meal" or "meals".
+! 飲茶, "drink tea", is what Hong Kong calls going out for dim sum.
 ## Eat and drink
 食 sik6 = to eat
 飲 jam2 = to drink
@@ -82,33 +126,37 @@ export const COURSE_TEXT = `
 > 你 飲 茶 = You drink tea
 > 我 食 飯 = I eat rice
 ## I want
+~ Two ways to want | 想 soeng2 is "would like to", and comes before a verb. 要 jiu3 is a plain "want" or "need", and it's how you order. | 想 要
 想 soeng2 = want to (do)
 要 jiu3 = to want / need
+~ Saying no | Put 唔 in front of the verb: 我唔飲咖啡 is "I don't drink coffee". | 唔
 唔 m4 = not
-咖啡 gaa3 fe1 = coffee
-奶茶 naai5 caa4 = milk tea
+咖啡 gaa3 fe1 = coffee ; borrowed from English
+奶茶 naai5 caa4 = milk tea ; 奶 milk + 茶 tea
 > 我 想 飲 咖啡 = I want to drink coffee
 > 我 要 奶茶 = I want milk tea
 > 我 唔 飲 咖啡 = I do not drink coffee | I don't drink coffee
 > 佢 唔 要 水 = He does not want water | She does not want water
 > 你 想 食 咩 = What do you want to eat?
 ## Yum cha
-點心 dim2 sam1 = dim sum
-蝦餃 haa1 gaau2 = shrimp dumpling
+點心 dim2 sam1 = dim sum ; 點 touch + 心 heart
+蝦餃 haa1 gaau2 = shrimp dumpling ; 蝦 shrimp + 餃 dumpling
 燒賣 siu1 maai2 = siu mai
-叉燒包 caa1 siu1 baau1 = BBQ pork bun
-好食 hou2 sik6 = delicious
+叉燒包 caa1 siu1 baau1 = BBQ pork bun ; 叉 fork + 燒 roast + 包 bun
+~ 好 before a describing word | 好 means "good", but in front of a describing word it means "very": 好好食 is "very delicious".
+好食 hou2 sik6 = delicious ; 好 good + 食 eat
 > 點心 好 好食 = Dim sum is very delicious
 > 我 想 食 蝦餃 = I want to eat shrimp dumplings
 > 燒賣 好 好食 = Siu mai is very delicious
 > 我 要 叉燒包 = I want a BBQ pork bun
 > 你 食 唔 食 點心 = Do you eat dim sum?
 ## Hungry?
-肚餓 tou5 ngo6 = hungry
-口渴 hau2 hot3 = thirsty
+~ No "am" with describing words | Describing words don't need 係. Say 我好肚餓 ("I very hungry"), not 我係肚餓.
+肚餓 tou5 ngo6 = hungry ; 肚 belly + 餓 hungry
+口渴 hau2 hot3 = thirsty ; 口 mouth + 渴 thirsty
 飽 baau2 = full
-呢個 ni1 go3 = this one
-嗰個 go2 go3 = that one
+呢個 ni1 go3 = this one ; 呢 this + 個 one
+嗰個 go2 go3 = that one ; 嗰 that + 個 one
 > 我 好 肚餓 = I am very hungry
 > 佢 好 口渴 = He is very thirsty | She is very thirsty
 > 我 好 飽 = I am very full
@@ -118,26 +166,14 @@ export const COURSE_TEXT = `
 
 # Numbers and money | Count, ask prices and pay
 ! Numbers above ten stack up: 十一 is 11, 二十 is 20, 二十五 is 25.
-! Use 兩 instead of 二 when counting things: 兩個, "two of them".
-! Most nouns need a counter word after the number. 個 is the everyday one.
-## One to five
-一 jat1 = one
-二 ji6 = two
-三 saam1 = three
-四 sei3 = four
-五 ng5 = five
-## Six to ten
-六 luk6 = six
-七 cat1 = seven
-八 baat3 = eight
-九 gau2 = nine
-十 sap6 = ten
 ## How many?
-幾多 gei2 do1 = how many / how much
+~ Counter words | A number needs a counter word before the thing it counts. 個 go3 is the everyday one: 三個叉燒包 is "three (counter) BBQ pork buns". | 個
+幾多 gei2 do1 = how many / how much ; 幾 how + 多 many
 個 go3 = (counter word)
+~ Two of something | When counting things, two is 兩 loeng5, not 二: 兩個 is "two of them". | 兩
 兩 loeng5 = two (of something)
 有 jau5 = to have
-冇 mou5 = to not have
+冇 mou5 = to not have ; 有 "have" with its insides taken out
 > 我 要 兩 個 = I want two
 > 我 要 三 個 叉燒包 = I want three BBQ pork buns
 > 你 有 幾多 個 = How many do you have?
@@ -158,13 +194,13 @@ export const COURSE_TEXT = `
 > 一百 蚊 好 貴 = One hundred dollars is very expensive
 
 # Family and people | Talk about the people in your life
-! With family and close friends you can drop 嘅: 我媽媽, "my mom".
-! 有冇 asks "do you have...?": 你有冇細佬?
+! Cantonese has separate words for older and younger brothers and sisters, and people use them even as names: you'd call your older sister 姐姐 rather than by her name.
 ## Parents
 媽媽 maa4 maa1 = mom
 爸爸 baa4 baa1 = dad
-屋企 uk1 kei2 = home / family
+屋企 uk1 kei2 = home / family ; 屋 house + 企 stand
 人 jan4 = person
+~ Saying whose it is | 嘅 ge3 after a person works like "'s": 我嘅 is "my" or "mine". With family and your home you can drop it: 我媽媽 is "my mom". | 嘅
 嘅 ge3 = 's (belonging to)
 > 佢 係 我 媽媽 = She is my mom
 > 我 嘅 屋企 = My home
@@ -174,20 +210,21 @@ export const COURSE_TEXT = `
 ## Brothers and sisters
 哥哥 go4 go1 = older brother
 姐姐 ze4 ze1 = older sister
-細佬 sai3 lou2 = younger brother
+細佬 sai3 lou2 = younger brother ; 細 small + 佬 guy
 妹妹 mui4 mui2 = younger sister
+~ Do you have...? | 有冇 ("have, not have") asks "do you have...?": 你有冇細佬? is "Do you have a younger brother?"
 > 我 有 一 個 哥哥 = I have one older brother
 > 佢 冇 妹妹 = He does not have a younger sister
 > 我 姐姐 叫 阿欣 = My older sister is called Yan
 > 你 有 冇 細佬 = Do you have a younger brother?
 > 我 有 兩 個 姐姐 = I have two older sisters
 ## Partners and kids
-老公 lou5 gung1 = husband
-老婆 lou5 po4 = wife
+老公 lou5 gung1 = husband ; 老 old + 公 man
+老婆 lou5 po4 = wife ; 老 old + 婆 woman
 仔 zai2 = son
 女 neoi2 = daughter
-男朋友 naam4 pang4 jau5 = boyfriend
-女朋友 neoi5 pang4 jau5 = girlfriend
+男朋友 naam4 pang4 jau5 = boyfriend ; 男 male + 朋友 friend
+女朋友 neoi5 pang4 jau5 = girlfriend ; 女 female + 朋友 friend
 > 佢 係 我 老婆 = She is my wife
 > 佢 係 我 老公 = He is my husband
 > 你 有 冇 男朋友 = Do you have a boyfriend?
@@ -195,10 +232,11 @@ export const COURSE_TEXT = `
 > 佢 有 兩 個 女 = He has two daughters | She has two daughters
 > 我 女朋友 想 飲 奶茶 = My girlfriend wants to drink milk tea
 ## Who is that?
-邊個 bin1 go3 = who
-同事 tung4 si6 = colleague
+邊個 bin1 go3 = who ; 邊 which + 個 one
+同事 tung4 si6 = colleague ; 同 same + 事 work
 老師 lou5 si1 = teacher
-學生 hok6 saang1 = student
+學生 hok6 saang1 = student ; 學 study + 生 one who
+~ Also | 都 dou1 means "also", and it goes before the verb: 我都係學生 is "I also am a student". | 都
 都 dou1 = also
 > 佢 係 邊個 = Who is he? | Who is she?
 > 佢 係 我 同事 = He is my colleague | She is my colleague
@@ -209,14 +247,14 @@ export const COURSE_TEXT = `
 
 # Asking questions | Where, what, why and when
 ! Question words stay where the answer would go: 你喺邊度? is literally "You are at where?"
-! 係 (hai6) means "to be". 喺 (hai2) means "to be at". Listen for the tone.
 ## Where?
-邊度 bin1 dou6 = where
+邊度 bin1 dou6 = where ; 邊 which + 度 place
+~ Same sound, different tone | 係 hai6 means "to be", and 喺 hai2 means "to be at". Only the tone tells them apart, so listen for it: 6 is low and flat, 2 rises. | 係 喺
 喺 hai2 = to be at / in
-呢度 ni1 dou6 = here
-嗰度 go2 dou6 = there
-香港 hoeng1 gong2 = Hong Kong
-廁所 ci3 so2 = toilet
+呢度 ni1 dou6 = here ; 呢 this + 度 place
+嗰度 go2 dou6 = there ; 嗰 that + 度 place
+香港 hoeng1 gong2 = Hong Kong ; 香 fragrant + 港 harbour
+廁所 ci3 so2 = toilet ; 廁 toilet + 所 place
 > 你 喺 邊度 = Where are you?
 > 我 喺 屋企 = I am at home
 > 佢 喺 香港 = He is in Hong Kong | She is in Hong Kong
@@ -224,7 +262,7 @@ export const COURSE_TEXT = `
 > 廁所 喺 嗰度 = The toilet is there
 > 我 係 香港 人 = I am from Hong Kong
 ## What?
-乜嘢 mat1 je5 = what (full form)
+乜嘢 mat1 je5 = what (full form) ; 乜 what + 嘢 thing
 嘢 je5 = thing / stuff
 做 zou6 = to do
 知 zi1 = to know (a fact)
@@ -235,9 +273,9 @@ export const COURSE_TEXT = `
 > 我 想 食 嘢 = I want to eat something
 > 你 知 唔 知 = Do you know?
 ## Why and when
-點解 dim2 gaai2 = why
+點解 dim2 gaai2 = why ; 點 how + 解 explain
 因為 jan1 wai6 = because
-幾時 gei2 si4 = when
+幾時 gei2 si4 = when ; 幾 which + 時 time
 點 dim2 = how
 咁 gam3 = so (that much)
 > 點解 你 唔 食 = Why are you not eating?
@@ -249,8 +287,8 @@ export const COURSE_TEXT = `
 ## Yes, no, maybe
 啱 ngaam1 = correct
 得 dak1 = okay / can
-可能 ho2 nang4 = maybe
-梗係 gang2 hai6 = of course
+可能 ho2 nang4 = maybe ; 可 can + 能 able
+梗係 gang2 hai6 = of course ; 梗 surely + 係 is
 > 你 啱 = You are correct
 > 得 唔 得 = Is it okay?
 > 呢個 唔 得 = This is not okay
@@ -258,7 +296,6 @@ export const COURSE_TEXT = `
 > 佢 可能 喺 屋企 = Maybe he is at home | Maybe she is at home
 
 # Getting around | Go places and follow directions
-! 搭 is "take" for any transport: 搭地鐵, 搭巴士, 搭的士.
 ! On a minibus, call out 呢度落車唔該 when you want to get off.
 ## Come and go
 去 heoi3 = to go
@@ -273,9 +310,10 @@ export const COURSE_TEXT = `
 > 我 行 返 屋企 = I walk home
 ## Transport
 搭 daap3 = to take (transport)
-地鐵 dei6 tit3 = subway (MTR)
-巴士 baa1 si2 = bus
-的士 dik1 si2 = taxi
+~ Taking transport | 搭 daap3 is "take" for any kind of transport: 搭地鐵, 搭巴士, 搭的士. | 搭
+地鐵 dei6 tit3 = subway (MTR) ; 地 ground + 鐵 iron
+巴士 baa1 si2 = bus ; borrowed from English
+的士 dik1 si2 = taxi ; borrowed from English
 車 ce1 = car
 > 我 搭 地鐵 = I take the subway
 > 佢 搭 巴士 返 屋企 = He takes the bus home | She takes the bus home
@@ -285,7 +323,7 @@ export const COURSE_TEXT = `
 ## Directions
 左 zo2 = left side
 右 jau6 = right side
-直行 zik6 haang4 = go straight
+直行 zik6 haang4 = go straight ; 直 straight + 行 walk
 轉 zyun3 = to turn
 站 zaam6 = station / stop
 > 轉 左 = Turn left
@@ -296,7 +334,7 @@ export const COURSE_TEXT = `
 ## Near and far
 遠 jyun5 = far
 近 kan5 = near
-落車 lok6 ce1 = to get off
+落車 lok6 ce1 = to get off ; 落 get down + 車 vehicle
 到 dou3 = to arrive
 未 mei6 = not yet
 > 地鐵 站 遠 唔 遠 = Is the subway station far?
@@ -308,22 +346,22 @@ export const COURSE_TEXT = `
 > 呢度 落車 唔該 = Get off here please
 
 # Time and days | Say when things happen
-! Time words go before the verb: 我聽日去, "I tomorrow go".
-! 冇 before a verb means "didn't": 尋日我冇食飯, "I didn't eat yesterday".
 ! Weekdays are 星期 plus a number: 星期一 Monday through 星期六 Saturday. Sunday is 星期日.
 ## Today and tomorrow
-今日 gam1 jat6 = today
+~ When comes first | Time words go before the verb, never at the end: 我聽日去 is "I tomorrow go".
+今日 gam1 jat6 = today ; 今 this + 日 day
 聽日 ting1 jat6 = tomorrow
 尋日 cam4 jat6 = yesterday
 而家 ji4 gaa1 = now
+~ Didn't | 冇 before a verb means "didn't": 尋日我冇食飯 is "I didn't eat yesterday". | 冇
 > 今日 我 喺 屋企 = Today I am at home
 > 我 聽日 去 香港 = I am going to Hong Kong tomorrow
 > 你 而家 喺 邊度 = Where are you now?
 > 佢 聽日 嚟 = He is coming tomorrow | She is coming tomorrow
 > 尋日 我 冇 食 飯 = I did not eat yesterday
 ## Telling time
-幾點 gei2 dim2 = what time
-點鐘 dim2 zung1 = o'clock
+幾點 gei2 dim2 = what time ; 幾 which + 點 o'clock
+點鐘 dim2 zung1 = o'clock ; 點 point + 鐘 clock
 半 bun3 = half
 時間 si4 gaan3 = time
 > 而家 幾點 = What time is it now?
@@ -333,21 +371,21 @@ export const COURSE_TEXT = `
 > 你 幾點 返 屋企 = What time do you go home?
 > 而家 七點半 = It is seven thirty now
 ## Morning to night
-朝早 ziu1 zou2 = morning
-下晝 haa6 zau3 = afternoon
-夜晚 je6 maan5 = night
-今晚 gam1 maan5 = tonight
+朝早 ziu1 zou2 = morning ; 朝 morning + 早 early
+下晝 haa6 zau3 = afternoon ; 下 after + 晝 midday
+夜晚 je6 maan5 = night ; 夜 night + 晚 evening
+今晚 gam1 maan5 = tonight ; 今 this + 晚 evening
 > 我 朝早 飲 咖啡 = I drink coffee in the morning
 > 今晚 食 咩 = What are we eating tonight?
 > 佢 下晝 喺 屋企 = He is at home in the afternoon | She is at home in the afternoon
 > 我 夜晚 唔 飲 茶 = I do not drink tea at night
 > 今晚 我 想 食 點心 = Tonight I want to eat dim sum
 ## Days of the week
-星期一 sing1 kei4 jat1 = Monday
-星期五 sing1 kei4 ng5 = Friday
-星期六 sing1 kei4 luk6 = Saturday
-星期日 sing1 kei4 jat6 = Sunday
-每日 mui5 jat6 = every day
+星期一 sing1 kei4 jat1 = Monday ; 星期 week + 一 one
+星期五 sing1 kei4 ng5 = Friday ; 星期 week + 五 five
+星期六 sing1 kei4 luk6 = Saturday ; 星期 week + 六 six
+星期日 sing1 kei4 jat6 = Sunday ; 星期 week + 日 sun
+每日 mui5 jat6 = every day ; 每 every + 日 day
 > 今日 係 星期一 = Today is Monday
 > 聽日 係 星期六 = Tomorrow is Saturday
 > 我 星期日 去 飲 茶 = I go to drink tea on Sunday
@@ -356,12 +394,12 @@ export const COURSE_TEXT = `
 
 # Feelings and descriptions | Say how you are and what things are like
 ! Adjectives don't need 係. Say 我好攰, not 我係攰.
-! 你點呀? is the everyday "How are you?"
 ## How are you?
-開心 hoi1 sam1 = happy
+~ How are you? | 你點呀? ("you how?") is the everyday "How are you?". 呀 at the end just makes it sound softer.
+開心 hoi1 sam1 = happy ; 開 open + 心 heart
 攰 gui6 = tired
 忙 mong4 = busy
-幾好 gei2 hou2 = pretty good
+幾好 gei2 hou2 = pretty good ; 幾 quite + 好 good
 > 你 點 呀 = How are you?
 > 我 幾好 = I am pretty good
 > 我 好 開心 = I am very happy
@@ -371,8 +409,8 @@ export const COURSE_TEXT = `
 ## Hot and cold
 熱 jit6 = hot
 凍 dung3 = cold
-天氣 tin1 hei3 = weather
-落雨 lok6 jyu5 = to rain
+天氣 tin1 hei3 = weather ; 天 sky + 氣 air
+落雨 lok6 jyu5 = to rain ; 落 fall + 雨 rain
 > 今日 好 熱 = It is very hot today | Today is very hot
 > 香港 好 熱 = Hong Kong is very hot
 > 今日 天氣 好 好 = The weather is very good today
@@ -395,7 +433,7 @@ export const COURSE_TEXT = `
 鍾意 zung1 ji3 = to like
 最 zeoi3 = most
 太 taai3 = too (much)
-好玩 hou2 waan2 = fun
+好玩 hou2 waan2 = fun ; 好 good + 玩 play
 > 我 鍾意 你 = I like you
 > 我 最 鍾意 食 點心 = I like eating dim sum the most
 > 呢個 太 貴 = This is too expensive
@@ -404,15 +442,13 @@ export const COURSE_TEXT = `
 > 我 唔 鍾意 落雨 = I do not like rain
 
 # Daily life | Work, home and free time
-! 哋 makes a pronoun plural: 我哋 we, 你哋 you all, 佢哋 they.
-! 同 means both "and" and "with": 我同你, "you and I" or "me with you".
 ## Work and school
-返工 faan1 gung1 = to go to work
-放工 fong3 gung1 = to finish work
-返學 faan1 hok6 = to go to school
+返工 faan1 gung1 = to go to work ; 返 go back + 工 work
+放工 fong3 gung1 = to finish work ; 放 let go + 工 work
+返學 faan1 hok6 = to go to school ; 返 go back + 學 school
 公司 gung1 si1 = office / company
-做嘢 zou6 je5 = to work
-唔使 m4 sai2 = no need to
+做嘢 zou6 je5 = to work ; 做 do + 嘢 stuff
+唔使 m4 sai2 = no need to ; 唔 not + 使 need
 > 我 每日 返工 = I go to work every day
 > 你 幾點 放工 = What time do you finish work?
 > 佢 喺 公司 = He is at the office | She is at the office
@@ -421,9 +457,9 @@ export const COURSE_TEXT = `
 > 你 喺 邊度 做嘢 = Where do you work?
 ## At home
 瞓覺 fan3 gaau3 = to sleep
-起身 hei2 san1 = to get up
-沖涼 cung1 loeng4 = to shower
-煮飯 zyu2 faan6 = to cook
+起身 hei2 san1 = to get up ; 起 rise + 身 body
+沖涼 cung1 loeng4 = to shower ; 沖 rinse + 涼 cool
+煮飯 zyu2 faan6 = to cook ; 煮 cook + 飯 rice
 > 我 想 瞓覺 = I want to sleep
 > 你 幾點 起身 = What time do you get up?
 > 我 夜晚 沖涼 = I shower at night
@@ -432,7 +468,7 @@ export const COURSE_TEXT = `
 ## Free time
 睇 tai2 = to watch / read
 聽 teng1 = to listen
-電視 din6 si6 = TV
+電視 din6 si6 = TV ; 電 electric + 視 view
 戲 hei3 = movie
 歌 go1 = song
 書 syu1 = book
@@ -442,10 +478,12 @@ export const COURSE_TEXT = `
 > 你 鍾唔鍾意 睇 書 = Do you like reading books?
 > 今晚 我 想 睇 戲 = Tonight I want to watch a movie
 ## We and they
-我哋 ngo5 dei6 = we / us
-你哋 nei5 dei6 = you all
-佢哋 keoi5 dei6 = they
+~ More than one person | 哋 dei6 after 我, 你 or 佢 makes it plural: 我哋 we, 你哋 you all, 佢哋 they.
+我哋 ngo5 dei6 = we / us ; 我 I + 哋 (more than one)
+你哋 nei5 dei6 = you all ; 你 you + 哋 (more than one)
+佢哋 keoi5 dei6 = they ; 佢 he/she + 哋 (more than one)
 一齊 jat1 cai4 = together
+~ And, with | 同 means both "and" and "with": 我同你 is "you and I" or "me with you". | 同
 同 tung4 = and / with
 > 我哋 一齊 食 飯 = We eat together
 > 佢哋 係 我 同事 = They are my colleagues
@@ -455,13 +493,13 @@ export const COURSE_TEXT = `
 > 佢哋 聽日 嚟 香港 = They are coming to Hong Kong tomorrow
 
 # Speaking Cantonese | Talk about the language and ask for help with it
-! 識 means you know how to do something: 我識講廣東話.
 ! 唔該講慢啲 ("please speak slower") is the most useful sentence you will learn here.
 ## Languages
 講 gong2 = to speak
-廣東話 gwong2 dung1 waa2 = Cantonese
-英文 jing1 man2 = English
-中文 zung1 man2 = Chinese
+廣東話 gwong2 dung1 waa2 = Cantonese ; 廣東 Guangdong + 話 speech
+英文 jing1 man2 = English ; 英 England + 文 writing
+中文 zung1 man2 = Chinese ; 中 China + 文 writing
+~ Knowing how | 識 sik1 means you know how to do something, or that you know a person: 我識講廣東話 is "I can speak Cantonese". | 識
 識 sik1 = to know how to
 > 我 識 講 廣東話 = I can speak Cantonese
 > 你 識 唔 識 講 英文 = Can you speak English?
@@ -470,7 +508,7 @@ export const COURSE_TEXT = `
 > 我 識 佢 = I know him | I know her
 ## Learning
 學 hok6 = to learn
-少少 siu2 siu2 = a little
+少少 siu2 siu2 = a little ; 少 few, said twice
 明 ming4 = to understand
 難 naan4 = difficult
 易 ji6 = easy
@@ -482,9 +520,10 @@ export const COURSE_TEXT = `
 > 英文 好 易 = English is very easy
 ## Say it again
 再 zoi3 = again
-一次 jat1 ci3 = once
+一次 jat1 ci3 = once ; 一 one + 次 time
 慢 maan6 = slow
 快 faai3 = fast
+~ A bit more | 啲 di1 after a describing word means "a bit more": 慢啲 is "slower" and 快啲 is "faster". | 啲
 啲 di1 = a bit more
 > 唔該 再 講 一次 = Please say it once again
 > 唔該 講 慢 啲 = Please speak slower
@@ -493,7 +532,7 @@ export const COURSE_TEXT = `
 > 我 講 得 好 慢 = I speak very slowly
 ## Asking a tutor
 問 man6 = to ask
-問題 man6 tai4 = question / problem
+問題 man6 tai4 = question / problem ; 問 ask + 題 topic
 意思 ji3 si1 = meaning
 字 zi6 = word / character
 用 jung6 = to use
@@ -505,14 +544,15 @@ export const COURSE_TEXT = `
 > 廣東話 點 講 = How do you say it in Cantonese?
 
 # Done, doing, will | Talk about past, present and future
-! Cantonese verbs never change. Small words after the verb do the work: 咗 for done, 緊 for in progress, 過 for "have ever".
 ! 你食咗飯未呀? ("Have you eaten yet?") is also a friendly way to say hello.
 ## Already done
+~ Verbs never change | Instead of "eat, ate, eaten", Cantonese adds a small word after the verb. 咗 zo2 means the action is done: 我食咗飯 is "I have eaten". | 咗
 咗 zo2 = (action completed)
 已經 ji5 ging1 = already
 啱啱 ngaam1 ngaam1 = just now
 走 zau2 = to leave
 完 jyun4 = to finish
+~ Yet? | 未 at the end of a sentence asks "yet?": 你食咗飯未? is "Have you eaten yet?" | 未
 > 我 食 咗 飯 = I have eaten
 > 你 食 咗 飯 未 = Have you eaten yet?
 > 佢 已經 走 咗 = He has already left | She has already left
@@ -521,11 +561,12 @@ export const COURSE_TEXT = `
 > 我 做 完 啦 = I am done
 > 我 未 食 飯 = I have not eaten yet
 ## Doing now
+~ In the middle of it | 緊 gan2 after a verb means it's happening right now, like "-ing": 我食緊飯 is "I am eating". | 緊
 緊 gan2 = (action in progress)
 等 dang2 = to wait
 諗 nam2 = to think
 搵 wan2 = to look for
-等陣 dang2 zan6 = wait a moment
+等陣 dang2 zan6 = wait a moment ; 等 wait + 陣 moment
 > 我 食 緊 飯 = I am eating
 > 你 做 緊 乜嘢 = What are you doing?
 > 我 等 緊 你 = I am waiting for you
@@ -533,8 +574,9 @@ export const COURSE_TEXT = `
 > 我 諗 緊 = I am thinking
 > 等陣 我 嚟 緊 = Wait a moment I am coming
 ## Been there
+~ Ever done it | 過 gwo3 after a verb means you have done it at some point: 我去過香港 is "I have been to Hong Kong". | 過
 過 gwo3 = (have done before)
-日本 jat6 bun2 = Japan
+日本 jat6 bun2 = Japan ; 日 sun + 本 origin
 試 si3 = to try
 見 gin3 = to see / meet
 > 我 去 過 香港 = I have been to Hong Kong
@@ -547,7 +589,7 @@ export const COURSE_TEXT = `
 會 wui5 = will
 可以 ho2 ji5 = can / may
 應該 jing1 goi1 = should
-一定 jat1 ding6 = definitely
+一定 jat1 ding6 = definitely ; 一 one + 定 settled
 > 我 聽日 會 去 = I will go tomorrow
 > 你 可以 搭 巴士 = You can take the bus
 > 我 可唔可以 試 = Can I try?
@@ -559,10 +601,10 @@ export const COURSE_TEXT = `
 ! 茶餐廳 are Hong Kong's fast, loud, all-day diners. Staff will ask 幾位呀? ("How many?") as you walk in.
 ! 少甜 ("less sweet") is a real ordering phrase for drinks. So is 走冰, "no ice".
 ## At the diner
-茶餐廳 caa4 caan1 teng1 = diner
-餐廳 caan1 teng1 = restaurant
+茶餐廳 caa4 caan1 teng1 = diner ; 茶 tea + 餐廳 restaurant
+餐廳 caan1 teng1 = restaurant ; 餐 meal + 廳 hall
 位 wai2 = seat / (polite counter for people)
-餐牌 caan1 paai2 = menu
+餐牌 caan1 paai2 = menu ; 餐 meal + 牌 board
 嗌 aai3 = to order (food)
 > 我哋 去 茶餐廳 = We are going to the diner
 > 幾 位 呀 = How many people?
@@ -571,11 +613,11 @@ export const COURSE_TEXT = `
 > 你 想 嗌 咩 = What do you want to order?
 > 呢度 有 冇 位 = Are there seats here?
 ## Ordering
-凍檸茶 dung3 ling2 caa4 = iced lemon tea
-菠蘿包 bo1 lo4 baau1 = pineapple bun
-蛋撻 daan6 taat1 = egg tart
+凍檸茶 dung3 ling2 caa4 = iced lemon tea ; 凍 cold + 檸 lemon + 茶 tea
+菠蘿包 bo1 lo4 baau1 = pineapple bun ; 菠蘿 pineapple + 包 bun (named for its crackly top, there's no pineapple)
+蛋撻 daan6 taat1 = egg tart ; 蛋 egg + 撻 tart
 杯 bui1 = cup / glass
-外賣 ngoi6 maai6 = takeaway
+外賣 ngoi6 maai6 = takeaway ; 外 outside + 賣 sell
 > 我 要 一 杯 凍檸茶 = I want a cup of iced lemon tea
 > 一 個 菠蘿包 唔該 = One pineapple bun please
 > 我 想 要 兩 個 蛋撻 = I would like two egg tarts
@@ -595,11 +637,11 @@ export const COURSE_TEXT = `
 > 太 鹹 啦 = It is too salty
 > 呢度 好 多 人 = There are a lot of people here
 ## The bill
-埋單 maai4 daan1 = the bill
+埋單 maai4 daan1 = the bill ; 埋 settle + 單 bill
 俾 bei2 = to give / pay
-信用卡 seon3 jung6 kaat1 = credit card
-現金 jin6 gam1 = cash
-八達通 baat3 daat6 tung1 = Octopus card
+信用卡 seon3 jung6 kaat1 = credit card ; 信用 credit + 卡 card
+現金 jin6 gam1 = cash ; 現 ready + 金 gold
+八達通 baat3 daat6 tung1 = Octopus card ; 八 eight + 達 reach + 通 through: "goes everywhere"
 > 埋單 唔該 = The bill please
 > 可唔可以 用 信用卡 = Can I use a credit card?
 > 我 俾 現金 = I will pay cash
@@ -607,13 +649,13 @@ export const COURSE_TEXT = `
 > 唔該 俾 我 水 = Please give me water
 
 # Shopping and plans | Buy things and meet up with friends
-! 啲 after an adjective means "a bit more": 平啲 cheaper, 大啲 bigger, 快啲 faster.
 ! 我睇吓先 ("I'll look first") is the polite way to keep a shopkeeper at bay.
 ## Shopping
-買嘢 maai5 je5 = to go shopping
+買嘢 maai5 je5 = to go shopping ; 買 buy + 嘢 stuff
 舖頭 pou3 tau2 = shop
 衫 saam1 = top / clothes
 鞋 haai4 = shoes
+~ A counter for clothes | Clothes take their own counter word, 件 gin6, instead of 個: 呢件衫 is "this (counter) top". | 件
 件 gin6 = (counter for clothes)
 > 我 想 去 買嘢 = I want to go shopping
 > 呢 件 衫 好 靚 = This top is very pretty
@@ -634,10 +676,10 @@ export const COURSE_TEXT = `
 > 我 淨係 睇吓 = I am just looking
 > 我 睇吓 先 = I will look first
 ## Making plans
-得閒 dak1 haan4 = free (not busy)
-行街 haang4 gaai1 = to go out strolling
+得閒 dak1 haan4 = free (not busy) ; 得 have + 閒 spare time
+行街 haang4 gaai1 = to go out strolling ; 行 walk + 街 street
 玩 waan2 = to play / hang out
-下次 haa6 ci3 = next time
+下次 haa6 ci3 = next time ; 下 next + 次 time
 約 joek3 = to arrange to meet
 > 你 聽日 得唔得閒 = Are you free tomorrow?
 > 我 星期六 得閒 = I am free on Saturday
@@ -647,11 +689,11 @@ export const COURSE_TEXT = `
 > 我 今晚 唔 得閒 = I am not free tonight
 > 我哋 約 星期日 = We are meeting on Sunday
 ## Small talk
-最近 zeoi3 gan6 = lately
-放假 fong3 gaa3 = to be on holiday
+最近 zeoi3 gan6 = lately ; 最 most + 近 near
+放假 fong3 gaa3 = to be on holiday ; 放 let go + 假 holiday
 旅行 leoi5 hang4 = to travel
-好耐 hou2 noi6 = a long time
-真係 zan1 hai6 = really
+好耐 hou2 noi6 = a long time ; 好 very + 耐 long
+真係 zan1 hai6 = really ; 真 true + 係 is
 > 好耐 冇 見 = Long time no see
 > 你 最近 點 呀 = How have you been lately?
 > 我 最近 好 忙 = I have been very busy lately
@@ -665,10 +707,10 @@ export const COURSE_TEXT = `
 ! 救命 is for real emergencies. For everyday help, say 唔該幫手.
 ## Asking for help
 幫 bong1 = to help
-幫手 bong1 sau2 = to lend a hand
-請問 cing2 man6 = may I ask
-電話 din6 waa2 = phone
-銀包 ngan4 baau1 = wallet
+幫手 bong1 sau2 = to lend a hand ; 幫 help + 手 hand
+請問 cing2 man6 = may I ask ; 請 please + 問 ask
+電話 din6 waa2 = phone ; 電 electric + 話 speech
+銀包 ngan4 baau1 = wallet ; 銀 silver + 包 bag
 > 你 可唔可以 幫 我 = Can you help me?
 > 唔該 幫手 = Please lend a hand
 > 請問 廁所 喺 邊度 = May I ask where is the toilet?
@@ -676,7 +718,7 @@ export const COURSE_TEXT = `
 > 我 嘅 電話 喺 邊度 = Where is my phone?
 > 我 搵 緊 我 嘅 銀包 = I am looking for my wallet
 ## Not feeling well
-唔舒服 m4 syu1 fuk6 = unwell
+唔舒服 m4 syu1 fuk6 = unwell ; 唔 not + 舒服 comfortable
 痛 tung3 = to hurt
 頭 tau4 = head
 醫生 ji1 sang1 = doctor
@@ -688,23 +730,23 @@ export const COURSE_TEXT = `
 > 邊度 痛 = Where does it hurt?
 > 我 想 買 藥 = I want to buy medicine
 ## Careful
-小心 siu2 sam1 = careful
-救命 gau3 meng6 = help! (emergency)
-報警 bou3 ging2 = to call the police
+小心 siu2 sam1 = careful ; 小 small + 心 heart
+救命 gau3 meng6 = help! (emergency) ; 救 save + 命 life
+報警 bou3 ging2 = to call the police ; 報 report + 警 police
 危險 ngai4 him2 = dangerous
-冇事 mou5 si6 = fine / unharmed
+冇事 mou5 si6 = fine / unharmed ; 冇 no + 事 matter
 > 小心 啲 = Be careful
 > 呢度 好 危險 = It is very dangerous here
 > 我 冇事 = I am fine
 > 唔該 幫 我 報警 = Please help me call the police
 > 你 冇事 啦 = You are fine now
 ## Goodbyes
-再見 zoi3 gin3 = goodbye
-遲啲 ci4 di1 = later
-早唞 zou2 tau2 = good night
-加油 gaa1 jau2 = keep it up
+再見 zoi3 gin3 = goodbye ; 再 again + 見 see
+遲啲 ci4 di1 = later ; 遲 late + 啲 a bit
+早唞 zou2 tau2 = good night ; 早 early + 唞 rest
+加油 gaa1 jau2 = keep it up ; 加 add + 油 fuel
 恭喜 gung1 hei2 = congratulations
-生日快樂 saang1 jat6 faai3 lok6 = happy birthday
+生日快樂 saang1 jat6 faai3 lok6 = happy birthday ; 生日 birthday + 快樂 happy
 > 聽日 見 = See you tomorrow
 > 遲啲 見 = See you later
 > 早唞 聽日 見 = Good night see you tomorrow

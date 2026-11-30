@@ -57,7 +57,8 @@ function unitHtml(u, cur) {
 
 function tileHtml(l, cur) {
   const state = S.done[l.id] ? 'done' : l.index === cur ? 'current' : 'locked';
-  const face = l.review ? icons.star : esc([...l.words[0].zh][0]);
+  // A lesson's tile shows the first character it teaches. The tone lesson shows 聲, "sound".
+  const face = l.review ? icons.star : esc(l.words.length ? [...l.words[0].zh][0] : '聲');
   const label = `${l.title}, ${state === 'done' ? 'finished' : state === 'current' ? 'next up' : 'locked'}`;
   return `
     <div class="tile-row" style="--x:${DRIFT[l.index % DRIFT.length]}px">
@@ -80,7 +81,9 @@ function lessonSheet(id) {
     ${
       l.review
         ? `<p>Everything from this unit, mixed together.</p>`
-        : `<div class="word-chips">${l.words.map((w) => `<button class="wchip" data-say="${esc(w.zh)}">${zhHtml(w.zh, w.jp)}</button>`).join('')}</div>`
+        : !l.words.length
+          ? `<p>${l.drill === 'tones' ? 'Hear the six tones and learn to tell them apart. This lesson never costs hearts.' : ''}</p>`
+          : `<div class="word-chips">${l.words.map((w) => `<button class="wchip" data-say="${esc(w.zh)}">${zhHtml(w.zh, w.jp)}</button>`).join('')}</div>`
     }
     ${
       locked
@@ -122,6 +125,7 @@ function guideSheet(n) {
       .map(
         (l) => `
         <h3>${esc(l.title)}</h3>
+        ${l.notes.map((n) => `<div class="guide-note"><b>${esc(n.title)}</b><p>${esc(n.text)}</p></div>`).join('')}
         <div class="rows">
           ${l.words.map((w) => wordRow(w, false)).join('')}
           ${l.sentences
@@ -173,8 +177,8 @@ function practiceView() {
 
 function wordRow(w, meter = true) {
   const s = strength(w.zh);
-  return `<button class="word-row" data-say="${esc(w.zh)}" data-find="${esc(`${w.en} ${w.jp} ${w.jp.replace(/\d/g, '')} ${w.zh}`.toLowerCase())}">
-    ${zhHtml(w.zh, w.jp)}<span class="w-en">${esc(w.en)}</span>
+  return `<button class="word-row" data-say="${esc(w.zh)}" data-find="${esc(`${w.en} ${w.jp} ${w.jp.replace(/\d/g, '')} ${w.say} ${w.zh}`.toLowerCase())}">
+    ${zhHtml(w.zh, w.jp)}<span class="w-en">${esc(w.en)}<small class="w-say">sounds like ${esc(w.say)}</small></span>
     ${meter ? `<span class="meter" aria-label="Strength ${s} of 5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= s ? 'on' : ''}"></i>`).join('')}</span>` : ''}
   </button>`;
 }
@@ -264,7 +268,8 @@ function meView() {
 
       <h2>Settings</h2>
       <div class="rows">
-        ${toggle('jp', 'Show Jyutping', 'The romanised sounds above each character.')}
+        ${toggle('jp', 'Show Jyutping', 'The sounds spelled in English letters, above each character.')}
+        ${toggle('say', 'Sound-alike hints', 'A rough English spelling of each word, like "nay-hoh" for 你好.')}
         ${toggle('sfx', 'Sound effects', 'Chimes for right and wrong answers.')}
         ${toggle('unlimited', 'Unlimited hearts', 'Mistakes never stop a lesson.')}
         <div class="set-row stack"><span><b>Daily goal</b><small>How much XP makes a good day.</small></span>
@@ -349,6 +354,7 @@ function render(keepScroll = false) {
   const old = $('.screen', app);
   const top = keepScroll && old ? old.scrollTop : null;
   document.body.classList.toggle('jp-off', !S.settings.jp);
+  document.body.classList.toggle('say-off', !S.settings.say);
   app.innerHTML = `
     <div class="screen ${tab}">${views[tab]()}</div>
     <nav class="tabbar">${TABS.map(([id, label]) => `<button class="${tab === id ? 'on' : ''}" data-act="tab" data-tab="${id}">${icons[id]}<span>${label}</span></button>`).join('')}</nav>`;

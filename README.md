@@ -3,10 +3,11 @@
 A self-hosted Cantonese course for daily practice on your phone. It runs as one small
 Node server on your own computer, with no dependencies, no accounts and no tracking.
 
-- 14 units, 56 lessons and 14 unit reviews, from 你好 to everyday conversation
-- 269 words and 298 sentences, each with Jyutping
-- Exercises: new-word cards, pick the meaning, tap what you hear, match pairs, fill the
-  blank, and build sentences in both directions
+- Made for complete beginners: no Chinese, no Jyutping and no tones needed to start
+- 15 units, 57 lessons and 15 unit reviews, from counting to ten to everyday conversation
+- 269 words and 298 sentences, each with Jyutping and a rough English sound-alike
+- Exercises: new-word cards, pick the meaning, tap what you hear, pick the spelling you
+  hear, match pairs, fill the blank, and build sentences in both directions
 - Hearts, XP, coins, a daily goal and a streak with streak freezes
 - Practice: spaced review of the words you are closest to forgetting, a mistakes session,
   listening-only practice and a six-tone trainer
@@ -31,6 +32,25 @@ Node server on your own computer, with no dependencies, no accounts and no track
 
 Top row: the lesson path, a new word, matching pairs, building a sentence.
 Bottom row: tap what you hear, lesson complete, the Practice tab, the Progress tab.
+
+## Starting from zero
+
+The course assumes you have never studied Chinese and speak English:
+
+- **Unit 1, Start here**, teaches how to read Jyutping (the sounds written in English
+  letters) and how to hear the six tones, using the numbers one to ten.
+- **Every new word is taught before you are tested on it.** Its card shows the meaning, the
+  Jyutping, a sound-alike such as "nay-hoh" for 你好 nei5 hou2, and for compound words
+  what each character means on its own (肚餓 is 肚 belly + 餓 hungry).
+- **Short explainer screens** appear in the lesson where each new sound or grammar pattern
+  first comes up, such as 唔 being a hum, or 咗 marking something done. The unit guide
+  collects them.
+- **Listening exercises keep the Jyutping visible** until you know every word on screen
+  well. Only then do they ask you to recognise the characters by themselves.
+- The tone lesson starts with just high against low, and never costs hearts.
+
+Sound-alikes are only a first guide, and you can turn them off in Progress. Always listen
+to the audio.
 
 ## Run it
 
@@ -112,10 +132,11 @@ Found a problem? Please open an issue.
 ## Change or add course content
 
 The whole course is plain text in `public/js/course-data.js`. The format is described at
-the top of that file. After editing:
+the top of that file. Sound-alikes are generated from the Jyutping by
+`public/js/jyutping.js`. After editing:
 
 ```
-node scripts/check-course.mjs    # catches typos and words used before they are taught
+node scripts/check-course.mjs    # catches Jyutping typos and words used before they are taught
 node scripts/gen-audio.mjs       # optional, macOS only: record clips for anything new
 ```
 
@@ -128,6 +149,7 @@ yet. Corrections to Jyutping, word choice and translations are very welcome.
 server.js                   static files and GET/PUT /api/progress
 public/js/course-data.js    the course
 public/js/course.js         parses it
+public/js/jyutping.js       checks Jyutping and turns it into English sound-alikes
 public/js/exercises.js      turns lessons into exercises
 public/js/lesson.js         runs one sitting
 public/js/app.js            the four tabs

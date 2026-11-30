@@ -11,8 +11,9 @@ export const PRICE = { hearts: 30, freeze: 50 };
 const INTERVAL_DAYS = [0, 1, 3, 7, 14, 30];
 const DAY_MS = 86_400_000;
 
+// Version 2 added the Start here unit at the front, so lesson ids moved (see migrateDone).
 const fresh = () => ({
-  v: 1,
+  v: 2,
   xp: 0,
   coins: 0,
   hearts: MAX_HEARTS,
@@ -25,7 +26,7 @@ const fresh = () => ({
   done: {}, // lesson id -> times completed
   words: {}, // characters -> { s: strength, due: ms, last: day, c: correct, w: wrong }
   mistakes: [], // 'w:你好' or 's:我係阿明'
-  settings: { jp: true, goal: 20, sfx: true, unlimited: false },
+  settings: { jp: true, say: true, goal: 20, sfx: true, unlimited: false },
   createdAt: Date.now(),
   updatedAt: 0,
 });
@@ -58,7 +59,8 @@ function clean(data) {
   out.lastDay = DAY_KEY.test(d.lastDay) ? d.lastDay : '';
   out.freezes = int(d.freezes, 0, 0, MAX_FREEZES);
   for (const [day, xp] of Object.entries(record(d.days))) if (DAY_KEY.test(day)) out.days[day] = int(xp);
-  for (const [id, times] of Object.entries(record(d.done))) if (lessonById.has(id)) out.done[id] = int(times, 1, 1);
+  const done = d.v === 2 ? record(d.done) : migrateDone(record(d.done));
+  for (const [id, times] of Object.entries(done)) if (lessonById.has(id)) out.done[id] = int(times, 1, 1);
   for (const [zh, w] of Object.entries(record(d.words))) {
     if (!dict.has(zh)) continue;
     const r = record(w);
@@ -70,12 +72,30 @@ function clean(data) {
   const set = record(d.settings);
   out.settings = {
     jp: set.jp !== false,
+    say: set.say !== false,
     goal: [10, 20, 30, 50].includes(set.goal) ? set.goal : 20,
     sfx: set.sfx !== false,
     unlimited: set.unlimited === true,
   };
   out.createdAt = int(d.createdAt, Date.now());
   out.updatedAt = int(d.updatedAt);
+  return out;
+}
+
+/**
+ * Lesson ids from version 1 of the course, which had no Start here unit. Every unit moved
+ * down by one, and "One to five" and "Six to ten" (old 3.1 and 3.2) now open the course.
+ */
+function migrateDone(old) {
+  const out = {};
+  for (const [id, times] of Object.entries(old)) {
+    const [u, l] = id.split('.');
+    let next;
+    if (u === '3' && (l === '1' || l === '2')) next = `1.${l}`;
+    else if (u === '3') next = `4.${l === 'r' ? 'r' : Number(l) - 2}`;
+    else next = `${Number(u) + 1}.${l}`;
+    out[next] = times;
+  }
   return out;
 }
 

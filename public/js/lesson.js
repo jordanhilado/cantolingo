@@ -1,11 +1,13 @@
 // Runs one sitting: shows each exercise, checks answers, and wraps up with XP and streak.
 import { S, save, loseHeart, hasHearts, gainHearts, earn, wordResult, noteMistake, nextHeartIn, MAX_HEARTS, PRICE } from './store.js';
 import { speak, sfx, stopSpeech } from './audio.js';
-import { dict, spokenText } from './course.js';
+import { dict, spokenText, TONES, TONE_SETS } from './course.js';
 import { acceptedEnglish, normalize, canPractice, practiceSession } from './exercises.js';
 import { $, $$, esc, icons, bun, zhHtml, shuffle, toneGlyph } from './ui.js';
 
 let run = null;
+// Screens that teach rather than ask: they are never right or wrong.
+const isLesson = (ex) => ex.type === 'teach' || ex.type === 'note';
 const root = () => document.getElementById('overlay');
 
 export const inSession = () => !!run;
@@ -18,6 +20,7 @@ export function startSession(session, onClose) {
     session,
     queue: [...session.items],
     total: session.items.length,
+    questions: session.items.filter((ex) => !isLesson(ex)).length,
     solved: 0,
     wrong: 0,
     firstTry: 0,
@@ -68,17 +71,57 @@ function nextExercise() {
   el.classList.remove('is-checked');
   const foot = $('.l-foot', el);
   foot.hidden = ex.type === 'match';
-  $('[data-act="check"]', el).disabled = true;
+  const btn = $('[data-act="check"]', el);
+  btn.disabled = !isLesson(ex);
+  btn.textContent = isLesson(ex) ? 'Continue' : 'Check';
   paintBar();
 
   body.className = `l-body x-${ex.type}`;
-  body.innerHTML = ex.type === 'choice' ? choiceHtml(ex) : ex.type === 'build' ? buildHtml(ex) : matchHtml(ex);
+  const html = { choice: choiceHtml, build: buildHtml, match: matchHtml, teach: teachHtml, note: noteHtml }[ex.type];
+  body.innerHTML = html(ex);
   body.scrollTop = 0;
   if (ex.speak) speak(ex.speak);
 }
 
-const promptHtml = (ex) =>
-  `<h1 class="prompt">${ex.isNew ? '<span class="new-badge">New word</span>' : esc(ex.prompt)}</h1>${ex.isNew ? '<p class="sub-prompt">What does this mean?</p>' : ''}`;
+const promptHtml = (ex) => `<h1 class="prompt">${esc(ex.prompt)}</h1>`;
+
+const sayLine = (w) => `<p class="say-line">Sounds like <b>${esc(w.say)}</b></p>`;
+
+function teachHtml(ex) {
+  const w = ex.show;
+  return `<h1 class="prompt"><span class="new-badge">New word</span></h1>
+    <button class="say-card" data-act="say">${icons.speaker}${zhHtml(w.zh, w.jp, 'big')}</button>
+    <div class="teach">
+      <p class="t-en">${esc(w.en)}</p>
+      ${sayLine(w)}
+      ${w.parts ? `<p class="t-parts">${esc(w.parts)}</p>` : ''}
+    </div>
+    <p class="t-hint">Tap the card to hear it again. Say it out loud.</p>`;
+}
+
+function noteHtml(ex) {
+  const { title, text, examples } = ex.note;
+  let extra = '';
+  if (examples.includes('tones')) {
+    const set = TONE_SETS[0];
+    extra = `<div class="tone-grid">${TONES.map(
+      (t) => `<button class="tone-card" data-act="say-text" data-text="${set.chars[t.n - 1]}">
+        ${toneGlyph(t.shape)}<span class="hz">${set.chars[t.n - 1]}</span><b>${set.base}${t.n}</b><small>${esc(t.name)}</small></button>`,
+    ).join('')}</div>`;
+  } else if (examples.length) {
+    extra = `<div class="note-ex">${examples
+      .map((zh) => {
+        const w = dict.get(zh);
+        return `<button class="ex-chip" data-act="say-text" data-text="${esc(zh)}">${icons.speaker}${zhHtml(zh, w.jp)}<span class="ex-say">${esc(w.say)}</span></button>`;
+      })
+      .join('')}</div>`;
+  }
+  return `<div class="note-card">
+      <p class="note-kicker">${icons.book}<span>How it works</span></p>
+      <h1 class="prompt">${esc(title)}</h1>
+      <p class="note-text">${esc(text)}</p>
+    </div>${extra}`;
+}
 
 const listenHtml = () => `
   <div class="listen">
@@ -87,6 +130,7 @@ const listenHtml = () => `
   </div>`;
 
 function optionHtml(ex, o) {
+  if (o.spell) return `<button class="opt spell" data-id="${esc(o.id)}">${esc(o.spell)}</button>`;
   if (o.tone) return `<button class="opt tone" data-id="${o.id}">${toneGlyph(o.tone.shape)}<b>${o.tone.n}</b><small>${esc(o.tone.name)}</small></button>`;
   if (o.zh) return `<button class="opt card" data-id="${esc(o.id)}">${zhHtml(o.zh, o.jp)}</button>`;
   return `<button class="opt" data-id="${esc(o.id)}">${esc(o.text)}</button>`;
@@ -123,8 +167,8 @@ function buildHtml(ex) {
     </div>`;
   else stimulus = `<p class="source-en">${esc(ex.text)}</p>`;
   return `${promptHtml(ex)}${stimulus}
-    <div class="answer-line ${ex.dir} ${ex.listen ? 'no-jp' : ''}" data-empty="Tap the tiles to build your answer"></div>
-    <div class="bank ${ex.dir} ${ex.listen ? 'no-jp' : ''}">${ex.bank.map((t) => `<span class="cell">${bankTileHtml(ex, t)}</span>`).join('')}</div>`;
+    <div class="answer-line ${ex.dir} ${ex.hideJp ? 'no-jp' : ''}" data-empty="Tap the tiles to build your answer"></div>
+    <div class="bank ${ex.dir} ${ex.hideJp ? 'no-jp' : ''}">${ex.bank.map((t) => `<span class="cell">${bankTileHtml(ex, t)}</span>`).join('')}</div>`;
 }
 
 function matchHtml(ex) {
@@ -141,7 +185,8 @@ function matchHtml(ex) {
 function revealHtml(r) {
   if (!r) return '';
   const zh = r.tokens ? r.tokens.map((t) => zhHtml(t, dict.get(t).jp)).join('') : zhHtml(r.zh, r.jp);
-  return `<div class="rv"><div class="rv-zh">${zh}</div><div class="rv-en">${esc(r.en)}</div></div>`;
+  const w = !r.tokens && dict.get(r.zh);
+  return `<div class="rv"><div class="rv-zh">${zh}</div><div class="rv-en">${esc(r.en)}</div>${w ? sayLine(w) : ''}</div>`;
 }
 
 // ---------- interaction ----------
@@ -157,6 +202,7 @@ function onClick(e) {
   const act = t.dataset.act;
   if (act === 'say') return speak(run.ex.speak);
   if (act === 'say-slow') return speak(run.ex.speak, { slow: true });
+  if (act === 'say-text') return speak(t.dataset.text);
   if (act === 'quit') return confirmQuit();
   if (act === 'check') return check();
   if (act === 'next') return afterFeedback();
@@ -262,6 +308,10 @@ function selectMatch(btn) {
 function check() {
   const ex = run.ex;
   if (run.checked) return;
+  if (isLesson(ex)) {
+    run.solved++;
+    return nextExercise();
+  }
   let ok;
   if (ex.type === 'choice') {
     ok = run.ui.sel === ex.answer;
@@ -292,7 +342,7 @@ function resolve(ok) {
     if (!ex.retry) run.firstTry++;
   } else {
     run.wrong++;
-    run.queue.push({ ...ex, retry: true, isNew: false, prompt: ex.isNew ? 'What does this mean?' : ex.prompt });
+    run.queue.push({ ...ex, retry: true });
     if (run.session.usesHearts) loseHeart();
   }
   if (ex.word) wordResult(ex.word, ok);
@@ -393,7 +443,7 @@ function finish() {
   sfx('done');
 
   const secs = Math.round((Date.now() - run.startedAt) / 1000);
-  const accuracy = Math.round((run.firstTry / run.total) * 100);
+  const accuracy = run.questions ? Math.round((run.firstTry / run.questions) * 100) : 100;
   const extras = [s.coins ? `+${s.coins} coins` : '', heartBack ? '+1 heart' : ''].filter(Boolean).join(' and ');
   const el = root();
   el.className = 'overlay finish';

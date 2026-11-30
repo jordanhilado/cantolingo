@@ -1,4 +1,5 @@
 import { COURSE_TEXT } from './course-data.js';
+import { soundsLike } from './jyutping.js';
 
 /** Every word and helper, keyed by its characters. */
 export const dict = new Map();
@@ -27,6 +28,8 @@ function parse(text) {
         unit,
         words: [],
         sentences: [],
+        notes: [],
+        drill: null,
         review: false,
       };
       unit.lessons.push(lesson);
@@ -37,6 +40,12 @@ function parse(text) {
       lesson = null;
     } else if (line.startsWith('! ')) {
       unit.tips.push(line.slice(2).trim());
+    } else if (line.startsWith('~ ')) {
+      const [title, text = '', examples = ''] = line.slice(2).split('|').map((s) => s.trim());
+      // `at` is how many of the lesson's words come before this screen.
+      lesson.notes.push({ title, text, examples: examples ? examples.split(/\s+/) : [], at: lesson.words.length });
+    } else if (line.startsWith('* ')) {
+      lesson.drill = line.slice(2).trim();
     } else if (line.startsWith('> ')) {
       const cut = line.indexOf(' = ');
       const tokens = line.slice(2, cut).trim().split(/\s+/);
@@ -59,6 +68,8 @@ function parse(text) {
       unit: u,
       words: u.words,
       sentences: u.sentences,
+      notes: [],
+      drill: u.lessons.find((l) => l.drill)?.drill || null,
       review: true,
     });
     for (const l of u.lessons) {
@@ -71,8 +82,10 @@ function parse(text) {
 
 function addWord(line, lesson, helper) {
   const cut = line.indexOf(' = ');
-  const [zh, ...jp] = line.slice(0, cut).trim().split(/\s+/);
-  const word = { zh, jp: jp.join(' '), en: line.slice(cut + 3).trim(), lesson, helper };
+  const [zh, ...syllables] = line.slice(0, cut).trim().split(/\s+/);
+  const [en, parts = ''] = line.slice(cut + 3).split(' ; ').map((s) => s.trim());
+  const jp = syllables.join(' ');
+  const word = { zh, jp, say: soundsLike(jp), en, parts, lesson, helper };
   if (dict.has(zh)) throw new Error(`Course data defines ${zh} twice`);
   dict.set(zh, word);
   return word;
@@ -97,7 +110,7 @@ export function audioPath(text) {
 /** The six tones, each with example syllables that differ only by tone. */
 export const TONES = [
   { n: 1, name: 'High level', shape: [5, 5] },
-  { n: 2, name: 'High rising', shape: [2, 5] },
+  { n: 2, name: 'High rising', shape: [3, 5] },
   { n: 3, name: 'Mid level', shape: [3, 3] },
   { n: 4, name: 'Low falling', shape: [2, 1] },
   { n: 5, name: 'Low rising', shape: [2, 3] },
